@@ -13,7 +13,8 @@ bash-scripting-practice/
     03-positional-parameters.sh
     04-loops.sh
     05-functions.sh
-  env-vars/
+  env_vars/
+    .bashrc
 ```
 
 ## Scripts
@@ -48,9 +49,39 @@ Introduces function definitions as a way to decompose a script into named, reusa
 
 Known gap: the call site for `sum` uses `result $?` instead of `result=$?`, which invokes a nonexistent command rather than assigning the return value to a variable. Left in place intentionally as a reference example of how easy this class of bug is to introduce, and as a reminder that `$?` only reliably captures exit status immediately after the command that set it.
 
-## Current focus
+## Environment variables
 
-Environment variables. Scripts will land in `env-vars/` once they reach the same bar as the rest of this repository (clear scope, tested behavior, comments only where they add information not already evident from the code).
+### env_vars/.bashrc
+A practice file for working with shell and environment variables outside the context of a single script. Covers the distinction between a variable that stays local to a shell session and one that is exported and inherited by child processes, along with a few related constructs:
+
+- Local versus exported variables (`export`)
+- Read only variables (`readonly`), and what happens when you try to reassign one
+- Variable expansion referencing another variable, for example building a log path from an existing environment variable
+- Modifying `PATH` safely by prepending rather than overwriting it
+- Array variables as a way to group related values under one name
+- Assignment syntax, specifically that Bash does not allow spaces around `=`, which was an early bug in this file caught while practicing the database variable block below
+
+This file intentionally contains placeholder values only. A real `.bashrc` can carry sensitive paths, tokens, or machine specific configuration, so nothing in this version should be treated as more than a syntax reference.
+
+```bash
+# Database configuration variables, placeholder values only
+export DB_USERNAME="Peter"
+export DB_PASSWORD="password"
+export DB_NAME="mdby"
+```
+
+### User level versus system wide variables
+
+Part of this practice included identifying where environment variables can be defined and how their scope differs depending on where they live:
+
+- **User level**, specific to one account. Files such as `~/.bashrc` (loaded for interactive non login shells) and `~/.bash_profile` or `~/.profile` (loaded for login shells) fall into this category. Variables defined here only apply to that user's sessions.
+- **System wide**, applied to every user on the machine. Files such as `/etc/environment` and `/etc/profile`, along with scripts under `/etc/profile.d/`, fall into this category. Changes here require elevated privileges and affect all accounts, which is also why they carry more risk if misconfigured.
+
+The practical distinction that mattered most here: a variable exported in one user's `.bashrc` will not be visible to another user on the same machine, and will not persist for services or cron jobs that do not load that shell's startup files. That is the kind of thing that is easy to state abstractly and easy to get wrong in practice, which is part of why it is worth practicing directly rather than only reading about it.
+
+### Current focus
+
+Extending the environment variables practice to cover variable scope inside functions versus the top level shell, and how exported variables behave differently when a script is run with `source` versus executed directly.
 
 ## Running these scripts
 
