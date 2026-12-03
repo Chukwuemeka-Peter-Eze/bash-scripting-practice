@@ -1,5 +1,6 @@
 # Environment Variables Practice
 # --------------------------------
+# Load into the current shell with:  source env_vars/.bashrc
 
 # Simple shell variable, local to this shell only, not passed to child processes
 project_name="bash-scripting-practice"
@@ -26,7 +27,7 @@ readonly BUILD_VERSION="1.0.0"
 # Array variable, holds multiple related values under one name
 SERVERS=("server1" "server2" "server3")
 
-#Database Informations
-export DB_USERNAME="Peter"
-export DB_PASSWORD="password"
+# Database information (placeholder values only, never commit real credentials)
+export DB_USERNAME="example_user"
+export DB_PASSWORD="change_me"
 export DB_NAME="mdby"
