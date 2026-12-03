@@ -1,4 +1,25 @@
 #!/bin/bash
+
+############################################################
+# PART 1: MY OWN PRACTICE
+############################################################
+
+# ========== Variables 1 ==========
+
+file_name=config.yaml
+echo "using file $file_name to configure something"
+# ============================================================
+# ========== Variables 2 ==========
+
+config_files=(ls config)
+echo "here are all configuration files: $config_files"
+# ============================================================
+
+
+############################################################
+# PART 2: ADDITIONAL EXAMPLES AND EXPLANATION
+############################################################
+
 # Variables: storing plain values and command output.
 # Usage: ./01-variables.sh
 

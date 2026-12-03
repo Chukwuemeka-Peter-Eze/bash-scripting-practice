@@ -1,4 +1,24 @@
 #!/bin/bash
+
+############################################################
+# PART 1: MY OWN PRACTICE
+############################################################
+
+# ========== Basic Operators ==========
+
+# if [ -f "config.yaml" ] checks if it is a file
+# if [ -r "config.yaml" ] checks if it is readable
+# if [ -w "config.yaml" ] checks if it is writeable
+# if [ -x "config.yaml" ] checks if it is executeable
+# if [ -s "config.yaml" ] checks if the file is greater than 0
+# if [ -u "config.yaml" ] checks if user id is set on a file
+# if [ -g "config.yaml" ] checks if group id is set on a file
+
+
+############################################################
+# PART 2: ADDITIONAL EXAMPLES AND EXPLANATION
+############################################################
+
 # File test operators.
 # Usage: ./03-file-test-operators.sh [file]    (default: config.yaml)
 

@@ -10,7 +10,7 @@ bash-scripting-practice/
   .gitattributes
   .gitignore
   env_vars/
-    .bashrc
+    .bash.rc
   scripts/
     01-variables.sh
     02-conditionals.sh
@@ -24,7 +24,21 @@ bash-scripting-practice/
     10-while-loops.sh
     11-functions.sh
     12-function-return-values.sh
+    original/   (my files as first written)
+      00-setup.sh
+      01-server-config.sh
+      02-user-input.sh
+      03-positional-parameters.sh
+      04-loops.sh
+      05-functions.sh
 ```
+
+## How each script is laid out
+
+- **Part 1** is my own practice code. Headings and notes that Bash cannot run are commented out.
+- **Part 2** holds additional examples and explanations to compare against.
+
+Running a script runs both parts, one after the other, so some output and prompts appear twice. Part 1 keeps its original behavior, including some mistakes that Part 2 corrects, so a few error messages are expected.
 
 ## Scripts
 
@@ -66,17 +80,9 @@ chmod +x scripts/*.sh
 
 Scripts `02`, `06` and `11` create files or directories in the folder you run them from.
 
-## Lessons learned
-
-- `files=(ls config)` creates an array containing the words `ls` and `config`. Use `files=$(ls config)` to capture command output.
-- Variables need `$` when read: `[ "$num_files" -eq 10 ]`.
-- Quote variables so that empty values and spaces do not break a test.
-- `return` only carries an exit status from 0 to 255. Use `echo` with `$(...)` for other values.
-- `$?` must be read immediately after the command that set it.
-
 ## Environment variables
 
-`env_vars/.bashrc` practices shell and environment variables:
+`env_vars/.bash.rc` practices shell and environment variables:
 
 - Local versus exported variables (`export`)
 - Read only variables (`readonly`)
@@ -88,7 +94,7 @@ Scripts `02`, `06` and `11` create files or directories in the folder you run th
 Load it into the current shell with:
 
 ```bash
-source env_vars/.bashrc
+source env_vars/.bash.rc
 ```
 
 Sourcing it a second time in the same shell reports a `readonly variable` error for `BUILD_VERSION`. That is the read only behavior at work.

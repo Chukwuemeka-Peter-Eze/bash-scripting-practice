@@ -1,3 +1,6 @@
 *.sh text eol=lf. 
 *.sh text eol=lf
 .bashrc text eol=lf
+
+*.sh text eol=lf
+.bash.rc text eol=lf

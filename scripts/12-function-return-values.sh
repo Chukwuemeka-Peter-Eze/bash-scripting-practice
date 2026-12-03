@@ -1,4 +1,27 @@
 #!/bin/bash
+
+############################################################
+# PART 1: MY OWN PRACTICE
+############################################################
+
+#to return values from functions
+    return
+
+function sum() {
+    total=$(($1+$2))
+    return $total
+}
+
+sum 2 10
+result=$?
+#note $? returns result of previous execution
+echo "sum of 2 and 10 is $result"
+
+
+############################################################
+# PART 2: ADDITIONAL EXAMPLES AND EXPLANATION
+############################################################
+
 # Getting results back from functions.
 # Usage: ./12-function-return-values.sh
 
