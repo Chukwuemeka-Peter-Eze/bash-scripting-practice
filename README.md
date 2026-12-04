@@ -1,117 +1,207 @@
-# Bash Scripting Fundamentals
+# Bash Scripting Practice
 
-A working log of deliberate practice in Bash shell scripting. Each script isolates one mechanism so that its behavior is easy to understand before combining patterns into larger tooling.
+A hands-on Bash scripting repository covering shell fundamentals, environment
+variables, process inspection, and practical application-management tasks. The
+scripts reflect a learning-by-building approach: small exercises first, followed
+by operational tasks that combine several Bash concepts.
 
-## Structure
+The repository is organized so that each topic has a clear home, scripts are easy
+to locate, and generated output is kept out of version control.
 
-```
+## Repository structure
+
+```text
 bash-scripting-practice/
-  README.md
-  .gitattributes
-  .gitignore
-  env_vars/
-    .bash.rc
-  scripts/
-    01-variables.sh
-    02-conditionals.sh
-    03-file-test-operators.sh
-    04-number-comparison.sh
-    05-string-comparison.sh
-    06-server-config.sh
-    07-user-input.sh
-    08-positional-parameters.sh
-    09-for-loops.sh
-    10-while-loops.sh
-    11-functions.sh
-    12-function-return-values.sh
-    original/   (my files as first written)
-      00-setup.sh
-      01-server-config.sh
-      02-user-input.sh
-      03-positional-parameters.sh
-      04-loops.sh
-      05-functions.sh
+├── README.md
+├── .gitattributes
+├── .gitignore
+├── env_vars/
+│   └── .bash.rc
+├── docs/
+│   └── REPOSITORY-GUIDE.md
+├── logs/
+│   ├── .gitkeep
+│   └── README.md
+└── scripts/
+    ├── fundamentals/
+    │   ├── 01-variables.sh
+    │   ├── 02-conditionals.sh
+    │   ├── 03-file-test-operators.sh
+    │   ├── 04-number-comparison.sh
+    │   ├── 05-string-comparison.sh
+    │   ├── 06-server-config.sh
+    │   ├── 07-user-input.sh
+    │   ├── 08-positional-parameters.sh
+    │   ├── 09-for-loops.sh
+    │   ├── 10-while-loops.sh
+    │   ├── 11-functions.sh
+    │   └── 12-function-return-values.sh
+    ├── process-management/
+    │   ├── user_processes.sh
+    │   └── sorted_user_processes.sh
+    └── application-management/
+        ├── install_java.sh
+        ├── start_node_app.sh
+        ├── node_app.sh
+        └── node_app_status.sh
 ```
 
-## How each script is laid out
+## What's included
 
-- **Part 1** is my own practice code. Headings and notes that Bash cannot run are commented out.
-- **Part 2** holds additional examples and explanations to compare against.
+### 1. Bash fundamentals
 
-Running a script runs both parts, one after the other, so some output and prompts appear twice. Part 1 keeps its original behavior, including some mistakes that Part 2 corrects, so a few error messages are expected.
-
-## Scripts
-
-| Script | Topic | Key constructs |
+| Script | Topic | What it practices |
 |---|---|---|
-| `01-variables.sh` | Plain variables and command output | `name="value"`, `$(...)` |
-| `02-conditionals.sh` | Read a directory or create it | `if / else`, `-d`, `mkdir` |
-| `03-file-test-operators.sh` | Inspect a file | `-f -r -w -x -s -u -g` |
-| `04-number-comparison.sh` | Compare numbers | `-eq -ne -lt -le -gt -ge` |
-| `05-string-comparison.sh` | Branch on a user group | `==`, `if / elif / else` |
-| `06-server-config.sh` | Multiple arguments with validation | `$1`, `$2`, `$#`, `exit` |
-| `07-user-input.sh` | Interactive and hidden input | `read -p`, `read -s` |
-| `08-positional-parameters.sh` | How arguments reach a script | `$1`, `$2`, `$*`, `$#` |
-| `09-for-loops.sh` | Loop over arguments | `for`, `"$@"` |
-| `10-while-loops.sh` | Running total until `q` | `while`, `break`, `continue` |
-| `11-functions.sh` | Reusable blocks with parameters | `function`, `local`, `chmod u+x` |
-| `12-function-return-values.sh` | Get results from functions | `return`, `$?`, `$(...)` |
+| `01-variables.sh` | Variables | Assignments, variable expansion, command substitution |
+| `02-conditionals.sh` | Conditionals | Directory checks, `if` / `else`, creating directories |
+| `03-file-test-operators.sh` | File tests | `-e`, `-f`, `-r`, `-w`, `-x`, `-s`, `-u`, `-g` |
+| `04-number-comparison.sh` | Numeric comparisons | `-eq`, `-ne`, `-lt`, `-le`, `-gt`, `-ge` |
+| `05-string-comparison.sh` | String comparisons | Comparing values and branching with `if` / `elif` / `else` |
+| `06-server-config.sh` | Script arguments | Multiple positional arguments, validation, directory setup |
+| `07-user-input.sh` | User input | `read -r`, prompts, hidden password input |
+| `08-positional-parameters.sh` | Positional parameters | `$1`, `$2`, `$*`, `$#` |
+| `09-for-loops.sh` | For loops | Iterating over `"$@"` and checking directories |
+| `10-while-loops.sh` | While loops | Input loops, arithmetic, `break`, `continue` |
+| `11-functions.sh` | Functions | Parameters, local variables, file creation, permissions |
+| `12-function-return-values.sh` | Function results | Exit statuses, `$?`, command substitution |
 
-## Running the scripts
+### 2. Process management
 
-Run these from the repository root:
+| Script | Purpose |
+|---|---|
+| `user_processes.sh` | Lists processes owned by the current user |
+| `sorted_user_processes.sh` | Sorts the current user's processes by CPU or memory and limits the displayed results |
 
-```bash
-chmod +x scripts/*.sh
+### 3. Application management
 
-./scripts/01-variables.sh
-./scripts/02-conditionals.sh
-./scripts/03-file-test-operators.sh README.md
-./scripts/04-number-comparison.sh 7
-./scripts/05-string-comparison.sh admin
-./scripts/06-server-config.sh setup-scripts admin
-./scripts/07-user-input.sh
-./scripts/08-positional-parameters.sh admin pierre lilian john ann
-./scripts/09-for-loops.sh Peter Chukwuemeka Eze DevOps Engineer
-./scripts/10-while-loops.sh
-./scripts/11-functions.sh
-./scripts/12-function-return-values.sh
-```
+| Script | Purpose |
+|---|---|
+| `install_java.sh` | Updates APT package metadata, installs the default JDK, and checks the Java version |
+| `start_node_app.sh` | Checks Node.js/npm, downloads and extracts the sample app, installs dependencies, and starts it in the background |
+| `node_app.sh` | Accepts a log directory, exports application environment variables, and runs the Node.js application |
+| `node_app_status.sh` | Checks Node.js/npm, starts the app if needed, checks its HTTP response, and inspects the listening Windows process |
 
-Scripts `02`, `06` and `11` create files or directories in the folder you run them from.
+### 4. Environment variables
 
-## Environment variables
+`env_vars/.bash.rc` demonstrates:
 
-`env_vars/.bash.rc` practices shell and environment variables:
+- Shell-local variables and exported environment variables
+- Read-only variables
+- Arrays
+- Referencing one variable from another
+- Extending `PATH`
+- Boolean-style values
+- Placeholder database configuration values
 
-- Local versus exported variables (`export`)
-- Read only variables (`readonly`)
-- Variables that reference other variables, such as `LOG_DIR`
-- Extending `PATH` by prepending rather than overwriting
-- Array variables
-- Assignment syntax: no spaces around `=`
-
-Load it into the current shell with:
+Load it into the current Bash session from the repository root:
 
 ```bash
 source env_vars/.bash.rc
 ```
 
-Sourcing it a second time in the same shell reports a `readonly variable` error for `BUILD_VERSION`. That is the read only behavior at work.
+Because `BUILD_VERSION` is declared with `readonly`, sourcing the file again in the
+same shell can report that the variable is already read-only. This is expected for
+this exercise.
 
-The database values are placeholders. Real passwords and tokens should never be committed.
+## Getting started
 
-### User level versus system wide variables
+### Requirements
 
-- **User level:** `~/.bashrc` (interactive non login shells) and `~/.bash_profile` or `~/.profile` (login shells). These apply to one account.
-- **System wide:** `/etc/environment`, `/etc/profile` and `/etc/profile.d/`. These apply to all users and need elevated privileges to change.
+- Bash 4 or later is recommended.
+- Linux, WSL, or Git Bash for most exercises.
+- Some scripts require utilities such as `ps`, `awk`, `sort`, `head`, `curl`, and `tar`.
+- `install_java.sh` requires a Debian/Ubuntu-based environment with `apt`.
+- The Node.js exercises require Node.js and npm. The status script additionally
+  uses `netstat.exe` and `tasklist.exe`, so that process-inspection section targets
+  a Windows/WSL environment.
 
-A variable exported in one user's `.bashrc` is not visible to other users, nor to services or cron jobs that do not load that file.
+### Clone the repository
 
-## Current focus
+```bash
+git clone <your-repository-url>
+cd bash-scripting-practice
+```
 
-Variable scope inside functions versus the top level shell, and how running a script with `source` differs from executing it directly.
+### Make scripts executable
 
-## Why this repository exists
+```bash
+chmod +x scripts/fundamentals/*.sh
+chmod +x scripts/process-management/*.sh
+chmod +x scripts/application-management/*.sh
+```
 
-Shell scripting is easy to pick up loosely and hard to use well. The goal here is precision: understanding what each construct does, where it breaks, and how to write a more defensible version.
+### Run the fundamentals
+
+Run commands from the repository root:
+
+```bash
+./scripts/fundamentals/01-variables.sh
+./scripts/fundamentals/02-conditionals.sh
+./scripts/fundamentals/03-file-test-operators.sh README.md
+./scripts/fundamentals/04-number-comparison.sh 7
+./scripts/fundamentals/05-string-comparison.sh admin
+./scripts/fundamentals/06-server-config.sh setup-scripts admin
+./scripts/fundamentals/07-user-input.sh
+./scripts/fundamentals/08-positional-parameters.sh admin pierre lilian john ann
+./scripts/fundamentals/09-for-loops.sh Peter "Chukwuemeka Eze" "DevOps Engineer"
+./scripts/fundamentals/10-while-loops.sh
+./scripts/fundamentals/11-functions.sh
+./scripts/fundamentals/12-function-return-values.sh
+```
+
+### Run process-management exercises
+
+```bash
+./scripts/process-management/user_processes.sh
+./scripts/process-management/sorted_user_processes.sh
+```
+
+### Run application-management exercises
+
+```bash
+./scripts/application-management/install_java.sh
+./scripts/application-management/start_node_app.sh
+./scripts/application-management/node_app.sh "$HOME/application-logs"
+./scripts/application-management/node_app_status.sh
+```
+
+The application scripts assume the sample Node.js project is located at
+`$HOME/node-app/package` after setup. Review each script and confirm its paths,
+environment variables, and external download source before running it.
+
+## Important operational notes
+
+- **Credentials:** The database values in the Node.js examples are demonstration
+  values only. Replace them with safe local test values when required. Never commit
+  real passwords, API keys, tokens, or production secrets.
+- **Side effects:** Some exercises create directories/files, install packages,
+  download an application archive, or start a background process. Understand these
+  actions before execution.
+- **Platform differences:** `node_app_status.sh` uses Windows commands for port
+  and process inspection. On Linux-only systems, those commands need Linux
+  equivalents such as `ss -ltnp` and `ps`.
+- **Logs:** Runtime logs are intentionally excluded from Git. Use the `logs/`
+  directory locally, but do not commit generated log files unless they have been
+  reviewed and sanitized.
+- **Learning scripts:** These are practice exercises, not production-ready
+  automation. Production scripts should add stronger input validation, dependency
+  checks, error handling, logging, configuration management, and secret handling.
+
+## Repository maintenance
+
+The repository keeps one maintained version of each exercise. The duplicate
+`sorted_user_processes_2.sh` was consolidated into `sorted_user_processes.sh`,
+which includes both sorting options and a user-selected output limit. The
+`original/` folder was removed because it duplicated the numbered fundamentals
+scripts.
+
+Keep future exercises in the relevant topic directory. Use descriptive file names,
+quote variable expansions, validate external input, and document assumptions that
+affect how a script runs.
+
+## Learning objective
+
+The goal is to build practical Bash fluency for cloud, DevOps, and systems work:
+understand shell behavior, automate repeatable tasks, inspect processes, manage
+application startup, and develop the habits needed to write scripts that are
+predictable and maintainable.

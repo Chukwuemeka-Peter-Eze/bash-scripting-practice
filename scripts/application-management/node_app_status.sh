@@ -21,7 +21,7 @@ fi
 cd "$APP_DIR" || exit 1
 
 # Start application if it is not already running
-if ! curl -s http://localhost:$APP_PORT >/dev/null; then
+if ! curl -s "http://localhost:$APP_PORT" >/dev/null; then
     echo "Starting Node.js application..."
 
     export APP_ENV=dev
@@ -41,7 +41,7 @@ fi
 
 # Check whether the application responds
 HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-    --max-time 5 http://localhost:$APP_PORT)
+    --max-time 5 "http://localhost:$APP_PORT")
 
 if [ "$HTTP_STATUS" != "000" ]; then
     echo "SUCCESS: Node.js application is responding!"
@@ -53,7 +53,7 @@ else
     exit 1
 fi
 
-# Identify the Windows process listening on port 3000
+# Identify the Windows process listening on the configured port
 echo ""
 echo "Checking application port..."
 

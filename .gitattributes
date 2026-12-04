@@ -1,6 +1,5 @@
-*.sh text eol=lf. 
+# Keep shell scripts and text files consistent across operating systems.
 *.sh text eol=lf
-.bashrc text eol=lf
-
-*.sh text eol=lf
-.bash.rc text eol=lf
+*.bash text eol=lf
+*.rc text eol=lf
+*.md text eol=lf

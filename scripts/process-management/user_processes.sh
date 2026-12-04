@@ -1,15 +1,14 @@
-
 #!/bin/bash
 
-# Get the current logged-in user
+# Display processes belonging to the current user.
+
 CURRENT_USER=$USER
 
 echo "======================================"
 echo "Checking processes for user: $CURRENT_USER"
 echo "======================================"
 
-# Display all processes belonging to the current user
-ps aux | grep "^$CURRENT_USER"
+ps aux | awk -v user="$CURRENT_USER" '$1 == user'
 
 echo "======================================"
 echo "Process check completed for $CURRENT_USER"

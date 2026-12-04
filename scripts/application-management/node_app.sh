@@ -52,7 +52,7 @@ export LOG_DIR
 echo "Successfully set the following environment variables:"
 echo "APP_ENV - $APP_ENV"
 echo "DB_USER - $DB_USER"
-echo "DB_PWD - $DB_PWD"
+echo "DB_PWD - [hidden]"
 
 echo "Successfully set LOG_DIR environment variable."
 echo "Writing logs into $LOG_DIR"

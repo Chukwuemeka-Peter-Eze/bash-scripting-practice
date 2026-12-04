@@ -4,7 +4,7 @@
 # Simple shell variable, local to this shell only, not passed to child processes
 project_name="bash-scripting-practice"
 
-# Exported variable, available to any child process spawned from this shell
+# Exported variable, available to child processes spawned from this shell
 export APP_ENV="development"
 
 # Numeric value, useful for practicing arithmetic and conditionals on env vars
@@ -14,26 +14,27 @@ export MAX_RETRIES=5
 export CUSTOM_BIN="$HOME/scripts/bin"
 export PATH="$CUSTOM_BIN:$PATH"
 
-# Boolean style flag, bash has no native boolean type so the convention here is true/false as strings
+# Boolean-style flag. Bash has no native boolean type; strings are commonly used.
 export DEBUG_MODE=false
 
-# Variable that references another variable, demonstrates expansion order
+# Variable that references another variable
 export LOG_DIR="$HOME/logs/$APP_ENV"
 
-# Read only variable, cannot be reassigned later in the same shell session
+# Read-only variable
 readonly BUILD_VERSION="1.0.0"
 
-# Array variable, holds multiple related values under one name
+# Array variable
 SERVERS=("server1" "server2" "server3")
 
-#Database Informations
-export DB_USERNAME="Peter"
-export DB_PASSWORD="password"
-export DB_NAME="mdby"
+# Database practice values only. Replace locally; never commit real credentials.
+export DB_USERNAME="example_user"
+export DB_PASSWORD="CHANGE_ME"
+export DB_NAME="example_database"
 
 ############################################################
-# ADDITIONAL NOTES
+# NOTES
 ############################################################
-# Load this file into the current shell with:  source env_vars/.bash.rc
-# Loading it twice in one shell reports "readonly variable" for BUILD_VERSION.
-# Keep only placeholder values here. Never commit real passwords.
+# Load into the current shell with: source env_vars/.bash.rc
+# Sourcing this file more than once in the same shell can report an error
+# because BUILD_VERSION is declared readonly.
+# Do not store production passwords, tokens, or other secrets in this file.
